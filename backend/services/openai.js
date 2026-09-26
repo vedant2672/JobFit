@@ -1,11 +1,12 @@
-const Groq = require('groq-sdk');
+﻿const Groq = require('groq-sdk');
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const DEFAULT_GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 const extractResumeData = async (text) => {
   try {
     const response = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: DEFAULT_GROQ_MODEL,
       messages: [
         {
           role: 'system',
@@ -64,7 +65,7 @@ Return valid JSON only in this exact format:
 const analyzeJobFit = async (resumeData, jobDescription) => {
   try {
     const response = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: DEFAULT_GROQ_MODEL,
       messages: [
         {
           role: 'system',
@@ -132,7 +133,7 @@ Education: ${resumeData.education?.join(', ') || 'None listed'}
 Experience: ${resumeData.experience?.join(', ') || 'None listed'}`;
 
     const response = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: DEFAULT_GROQ_MODEL,
       messages: [
         {
           role: 'system',
@@ -266,3 +267,5 @@ Return JSON ONLY in this exact format. All values must be plain strings:
 };
 
 module.exports = { extractResumeData, analyzeJobFit, generateOutreach };
+
+
