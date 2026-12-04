@@ -35,7 +35,7 @@ const AnalysisDetail = () => {
       <div className="text-center py-20 animate-fade-in">
         <p className="text-red-400 mb-4">{error}</p>
         <Link to="/dashboard">
-          <Button>Back to Dashboard</Button>
+          <Button>Back to dashboard</Button>
         </Link>
       </div>
     );
@@ -44,19 +44,22 @@ const AnalysisDetail = () => {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="mb-6">
-        <Link to="/dashboard" className="text-primary-400 hover:text-primary-300 flex items-center transition-colors">
-          <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <Link
+          to="/dashboard"
+          className="inline-flex items-center text-sm font-medium text-cobalt-400 hover:text-cobalt-700 transition-colors"
+        >
+          <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          Back to Dashboard
+          Back to dashboard
         </Link>
       </div>
 
       <AnalysisResults analysis={analysis} />
 
-      <div className="mt-8 text-center">
+      <div className="mt-10 text-center">
         <Link to="/analyze">
-          <Button>Analyze Another Job</Button>
+          <Button>Analyze another job</Button>
         </Link>
       </div>
     </div>

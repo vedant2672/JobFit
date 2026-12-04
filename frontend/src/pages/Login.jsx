@@ -17,7 +17,7 @@ const Login = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     setError('');
-    
+
     try {
       await login(data.email, data.password);
       navigate('/dashboard');
@@ -29,25 +29,25 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark-950 bg-grid flex items-center justify-center py-12 px-4 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-      
-      <div className="max-w-md w-full relative z-10 animate-fade-in">
+    <div className="min-h-screen bg-paper-100 text-ink-900 flex items-center justify-center py-12 px-4">
+      <div className="max-w-md w-full animate-fade-in">
         <div className="text-center mb-8">
-          <Link to="/" className="flex items-center justify-center space-x-3 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-2xl">J</span>
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-paper-200 border border-paper-300 rounded-lg flex items-center justify-center">
+              <span className="text-ink-900 font-display font-bold text-lg">J</span>
             </div>
-            <span className="text-2xl font-bold text-white">JobFit</span>
+            <span className="font-display text-2xl font-extrabold tracking-tight text-ink-900">
+              JobFit
+            </span>
           </Link>
-          <h2 className="text-3xl font-bold text-white">Welcome Back</h2>
-          <p className="text-gray-400 mt-2">Sign in to continue your career analysis</p>
+          <h1 className="font-display text-2xl font-bold text-ink-900">Welcome back</h1>
+          <p className="text-ink-500 mt-1.5 text-base">Sign in to continue your career analysis</p>
         </div>
 
         <Card className="animate-slide-up">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl text-sm">
+              <div className="bg-red-500/15 border border-red-500/25 text-red-300 p-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
@@ -61,8 +61,8 @@ const Login = () => {
                 required: 'Email is required',
                 pattern: {
                   value: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
-                  message: 'Invalid email address'
-                }
+                  message: 'Invalid email address',
+                },
               })}
             />
 
@@ -72,23 +72,22 @@ const Login = () => {
               placeholder="Enter your password"
               error={errors.password?.message}
               {...register('password', {
-                required: 'Password is required'
+                required: 'Password is required',
               })}
             />
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={loading}
-            >
-              {loading ? 'Signing in...' : 'Sign In'}
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Signing in...' : 'Sign in'}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-gray-400">
-              Don't have an account?{' '}
-              <Link to="/register" className="text-primary-400 font-semibold hover:text-primary-300 transition-colors">
+            <p className="text-sm text-ink-500">
+              Don&apos;t have an account?{' '}
+              <Link
+                to="/register"
+                className="text-cobalt-400 font-semibold hover:text-cobalt-700 transition-colors"
+              >
                 Sign up
               </Link>
             </p>

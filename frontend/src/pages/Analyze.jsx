@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { resumeAPI, analysisAPI } from '../services/api';
+import { analysisAPI } from '../services/api';
 import ResumeUpload from '../components/resume/ResumeUpload';
 import Card from '../components/common/Card';
 import Input from '../components/common/Input';
@@ -34,7 +34,7 @@ const Analyze = () => {
         resumeId: resume._id,
         jobDescription: data.jobDescription,
         jobTitle: data.jobTitle || 'Untitled Position',
-        companyName: data.companyName || ''
+        companyName: data.companyName || '',
       });
 
       navigate(`/analysis/${response.data._id}`);
@@ -47,56 +47,56 @@ const Analyze = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-fade-in">
-      <div>
-        <h1 className="text-3xl font-bold text-white">Analyze Job Fit</h1>
-        <p className="text-gray-400 mt-2">
-          Upload your resume and paste a job description to get AI-powered insights
+      <div className="border-b border-paper-300 pb-6">
+        <h1 className="font-display text-3xl font-bold text-ink-900 tracking-tight">
+          Analyze job fit
+        </h1>
+        <p className="text-ink-500 mt-1 text-base">
+          Upload your PDF resume and paste a job description to score your match
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
-        <div>
-          <ResumeUpload onResumeUploaded={onResumeUploaded} />
-        </div>
+      <div className="grid md:grid-cols-2 gap-6 items-start">
+        <ResumeUpload onResumeUploaded={onResumeUploaded} />
 
-        <div className="glass rounded-2xl p-6">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <h2 className="text-xl font-semibold text-white">Job Details</h2>
+        <Card>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <h2 className="font-display text-xl font-semibold text-ink-900">Job details</h2>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl text-sm">
+              <div className="bg-red-500/15 border border-red-500/25 text-red-300 p-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
 
             <Input
-              label="Job Title (Optional)"
+              label="Job title (optional)"
               placeholder="e.g., Frontend Developer"
               {...register('jobTitle')}
             />
 
             <Input
-              label="Company Name (Optional)"
-              placeholder="e.g., Google"
+              label="Company name (optional)"
+              placeholder="e.g., Acme Corp"
               {...register('companyName')}
             />
 
             <div className="w-full">
-              <label className="block text-sm font-medium text-gray-400 mb-2">
-                Job Description *
+              <label className="block text-sm font-medium text-ink-700 mb-1.5">
+                Job description *
               </label>
               <textarea
                 rows={10}
                 placeholder="Paste the job description here..."
-                className={`w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 transition-all duration-300 resize-none ${
-                  errors.jobDescription ? 'border-red-500/50 focus:ring-red-500/50' : ''
+                className={`w-full px-3.5 py-2.5 rounded-lg bg-paper-50 border border-paper-300 text-ink-900 placeholder-ink-400 text-base focus:outline-none focus:ring-2 focus:ring-cobalt-600/20 focus:border-cobalt-600 transition-[border-color,box-shadow] duration-200 ease-crisp resize-none ${
+                  errors.jobDescription ? 'border-red-600 focus:ring-red-600/20 focus:border-red-600' : ''
                 }`}
                 {...register('jobDescription', {
-                  required: 'Job description is required'
+                  required: 'Job description is required',
                 })}
               />
               {errors.jobDescription && (
-                <p className="mt-2 text-sm text-red-400">{errors.jobDescription.message}</p>
+                <p className="mt-1.5 text-sm text-red-400">{errors.jobDescription.message}</p>
               )}
             </div>
 
@@ -106,16 +106,16 @@ const Analyze = () => {
               disabled={analyzing || !resume}
             >
               {analyzing ? (
-                <span className="flex items-center justify-center">
-                  <Loading size="sm" className="mr-2" />
+                <span className="flex items-center justify-center gap-2">
+                  <Loading size="sm" />
                   Analyzing...
                 </span>
               ) : (
-                'Analyze Job Fit'
+                'Analyze job fit'
               )}
             </Button>
           </form>
-        </div>
+        </Card>
       </div>
     </div>
   );

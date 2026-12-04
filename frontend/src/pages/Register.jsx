@@ -17,7 +17,7 @@ const Register = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     setError('');
-    
+
     try {
       await registerUser(data.name, data.email, data.password);
       navigate('/dashboard');
@@ -29,36 +29,36 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark-950 bg-grid flex items-center justify-center py-12 px-4 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-      
-      <div className="max-w-md w-full relative z-10 animate-fade-in">
+    <div className="min-h-screen bg-paper-100 text-ink-900 flex items-center justify-center py-12 px-4">
+      <div className="max-w-md w-full animate-fade-in">
         <div className="text-center mb-8">
-          <Link to="/" className="flex items-center justify-center space-x-3 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-2xl">J</span>
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-paper-200 border border-paper-300 rounded-lg flex items-center justify-center">
+              <span className="text-ink-900 font-display font-bold text-lg">J</span>
             </div>
-            <span className="text-2xl font-bold text-white">JobFit</span>
+            <span className="font-display text-2xl font-extrabold tracking-tight text-ink-900">
+              JobFit
+            </span>
           </Link>
-          <h2 className="text-3xl font-bold text-white">Create Account</h2>
-          <p className="text-gray-400 mt-2">Start your career intelligence journey</p>
+          <h1 className="font-display text-2xl font-bold text-ink-900">Create account</h1>
+          <p className="text-ink-500 mt-1.5 text-base">Start matching your resume to target roles</p>
         </div>
 
         <Card className="animate-slide-up">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl text-sm">
+              <div className="bg-red-500/15 border border-red-500/25 text-red-300 p-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
 
             <Input
-              label="Full Name"
+              label="Full name"
               type="text"
-              placeholder="John Doe"
+              placeholder="Alex Rivera"
               error={errors.name?.message}
               {...register('name', {
-                required: 'Name is required'
+                required: 'Name is required',
               })}
             />
 
@@ -71,38 +71,37 @@ const Register = () => {
                 required: 'Email is required',
                 pattern: {
                   value: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
-                  message: 'Invalid email address'
-                }
+                  message: 'Invalid email address',
+                },
               })}
             />
 
             <Input
               label="Password"
               type="password"
-              placeholder="Min 6 characters"
+              placeholder="Minimum 6 characters"
               error={errors.password?.message}
               {...register('password', {
                 required: 'Password is required',
                 minLength: {
                   value: 6,
-                  message: 'Password must be at least 6 characters'
-                }
+                  message: 'Password must be at least 6 characters',
+                },
               })}
             />
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={loading}
-            >
-              {loading ? 'Creating account...' : 'Create Account'}
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-gray-400">
+            <p className="text-sm text-ink-500">
               Already have an account?{' '}
-              <Link to="/login" className="text-primary-400 font-semibold hover:text-primary-300 transition-colors">
+              <Link
+                to="/login"
+                className="text-cobalt-400 font-semibold hover:text-cobalt-700 transition-colors"
+              >
                 Sign in
               </Link>
             </p>

@@ -20,47 +20,54 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="glass sticky top-0 z-50 border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <span className="text-white font-bold text-lg">J</span>
+    <nav className="sticky top-0 z-50 bg-paper-100/90 backdrop-blur-md border-b border-paper-300">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center gap-4">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="w-8 h-8 bg-paper-200 border border-paper-300 rounded-lg flex items-center justify-center transition-transform duration-200 ease-crisp group-hover:scale-105">
+              <span className="text-ink-900 font-display font-bold text-base">J</span>
             </div>
-            <span className="text-xl font-bold text-white">JobFit</span>
+            <span className="font-display text-xl font-extrabold tracking-tight text-ink-900">
+              JobFit
+            </span>
           </Link>
 
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center gap-1 sm:gap-2">
             {user ? (
               <>
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                      location.pathname === link.to
-                        ? 'text-white bg-primary-500/20'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <div className="w-px h-6 bg-white/10 mx-2"></div>
+                {navLinks.map((link) => {
+                  const isActive = location.pathname === link.to;
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      className={`px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-200 ease-crisp ${
+                        isActive
+                          ? 'text-ink-900 bg-paper-200 font-semibold'
+                          : 'text-ink-500 hover:text-ink-900 hover:bg-paper-200/60'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+                <div className="w-px h-5 bg-paper-300 mx-1 sm:mx-2 hidden sm:block"></div>
                 <button
                   onClick={handleLogout}
-                  className="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-all duration-300"
+                  className="px-3.5 py-1.5 rounded-full text-sm font-medium text-ink-400 hover:text-red-400 hover:bg-red-500/10 whitespace-nowrap transition-[background-color,color] duration-200 ease-crisp"
                 >
-                  Logout
+                  Log out
                 </button>
               </>
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant="ghost" className="text-sm">Login</Button>
+                  <Button variant="ghost" className="text-sm">
+                    Log in
+                  </Button>
                 </Link>
                 <Link to="/register">
-                  <Button className="text-sm">Get Started</Button>
+                  <Button className="text-sm">Get started</Button>
                 </Link>
               </>
             )}

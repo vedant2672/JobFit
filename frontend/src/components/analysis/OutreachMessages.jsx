@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { analysisAPI } from '../../services/api';
+import Button from '../common/Button';
+import Card from '../common/Card';
+import Loading from '../common/Loading';
 
 const mainTabs = [
   { id: 'linkedin', label: 'LinkedIn DM' },
-  { id: 'email', label: 'Cold Email' },
-  { id: 'coverLetter', label: 'Cover Letter' }
+  { id: 'email', label: 'Cold email' },
+  { id: 'coverLetter', label: 'Cover letter' },
 ];
 
 const OutreachMessages = ({ analysisId }) => {
   const [activeTab, setActiveTab] = useState('linkedin');
-  const [subTab, setSubTab] = useState(null);
+  const [subTab, setSubTab] = useState('professional');
   const [messages, setMessages] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -21,7 +24,7 @@ const OutreachMessages = ({ analysisId }) => {
     try {
       const response = await analysisAPI.generateOutreach(analysisId);
       setMessages(response.data);
-      setSubTab(null);
+      setSubTab('professional');
     } catch (err) {
       setError(err.response?.data?.message || 'Error generating messages');
     } finally {
@@ -74,63 +77,55 @@ const OutreachMessages = ({ analysisId }) => {
   };
 
   const getLinkedInSubTabs = () => [
-    { id: 'professional', label: 'Professional', color: 'text-blue-400' },
-    { id: 'casual', label: 'Casual', color: 'text-green-400' },
-    { id: 'bold', label: 'Bold', color: 'text-orange-400' }
+    { id: 'professional', label: 'Professional' },
+    { id: 'casual', label: 'Casual' },
+    { id: 'bold', label: 'Bold' },
   ];
 
   const getCoverLetterSubTabs = () => [
-    { id: 'ats', label: 'ATS-Friendly', color: 'text-purple-400' },
-    { id: 'human', label: 'Human-Friendly', color: 'text-pink-400' }
+    { id: 'ats', label: 'ATS-friendly' },
+    { id: 'human', label: 'Human-friendly' },
   ];
 
   if (!messages && !loading) {
     return (
-      <div className="glass rounded-2xl p-8 text-center">
-        <div className="mb-4">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 flex items-center justify-center border border-primary-500/20">
-            <svg className="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-            </svg>
-          </div>
-        </div>
-        <h3 className="text-lg font-semibold text-white mb-2">Generate Outreach Messages</h3>
-        <p className="text-gray-400 text-sm mb-6 max-w-md mx-auto">
-          Get personalized LinkedIn DMs, cold emails, and cover letters tailored to this job based on your resume and analysis.
+      <Card className="p-8 text-center">
+        <h3 className="font-display text-lg font-semibold text-ink-900 mb-2">
+          Generate outreach messages
+        </h3>
+        <p className="text-ink-500 text-base mb-6 max-w-md mx-auto">
+          Draft personalized LinkedIn notes, cold emails, and cover letters tailored to this role based on your resume.
         </p>
-        {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
-        <button
-          onClick={generateMessages}
-          className="px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300"
-        >
-          Generate Messages
-        </button>
-      </div>
+        {error && <p className="text-red-300 text-sm mb-4">{error}</p>}
+        <Button onClick={generateMessages}>Generate messages</Button>
+      </Card>
     );
   }
 
   if (loading) {
     return (
-      <div className="glass rounded-2xl p-8 text-center">
-        <div className="w-12 h-12 mx-auto mb-4 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-gray-400">Generating personalized messages...</p>
-        <p className="text-gray-500 text-xs mt-2">This may take a moment — crafting 7 tailored messages</p>
-      </div>
+      <Card className="p-8 text-center">
+        <Loading className="mb-4" />
+        <p className="text-ink-700 font-medium">Generating personalized messages...</p>
+        <p className="text-ink-500 text-sm mt-1">Crafting tailored LinkedIn, email, and cover letter drafts</p>
+      </Card>
     );
   }
 
   return (
-    <div className="glass rounded-2xl overflow-hidden">
-      {/* Main tabs */}
-      <div className="flex border-b border-white/5">
+    <Card padding={false} className="overflow-hidden">
+      <div className="flex border-b border-paper-300 bg-paper-200/40">
         {mainTabs.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => { setActiveTab(tab.id); setSubTab(null); }}
-            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+            onClick={() => {
+              setActiveTab(tab.id);
+              setSubTab(tab.id === 'linkedin' ? 'professional' : tab.id === 'coverLetter' ? 'ats' : null);
+            }}
+            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors duration-150 ${
               activeTab === tab.id
-                ? 'text-white bg-white/5 border-b-2 border-primary-500'
-                : 'text-gray-400 hover:text-gray-300 hover:bg-white/[0.02]'
+                ? 'text-ink-900 bg-paper-50 border-b-2 border-cobalt-600 font-semibold'
+                : 'text-ink-500 hover:text-ink-900'
             }`}
           >
             {tab.label}
@@ -138,17 +133,16 @@ const OutreachMessages = ({ analysisId }) => {
         ))}
       </div>
 
-      {/* Sub tabs for LinkedIn */}
       {activeTab === 'linkedin' && (
-        <div className="flex border-b border-white/5 bg-black/20">
+        <div className="flex border-b border-paper-300 bg-paper-100">
           {getLinkedInSubTabs().map((st) => (
             <button
               key={st.id}
               onClick={() => setSubTab(st.id)}
-              className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
+              className={`flex-1 px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                 subTab === st.id
-                  ? `text-white bg-white/5 border-b-2 ${st.color.replace('text-', 'border-')}`
-                  : 'text-gray-500 hover:text-gray-300'
+                  ? 'text-cobalt-400 bg-paper-50 border-b-2 border-cobalt-400'
+                  : 'text-ink-500 hover:text-ink-900'
               }`}
             >
               {st.label}
@@ -157,17 +151,16 @@ const OutreachMessages = ({ analysisId }) => {
         </div>
       )}
 
-      {/* Sub tabs for Cover Letter */}
       {activeTab === 'coverLetter' && (
-        <div className="flex border-b border-white/5 bg-black/20">
+        <div className="flex border-b border-paper-300 bg-paper-100">
           {getCoverLetterSubTabs().map((st) => (
             <button
               key={st.id}
               onClick={() => setSubTab(st.id)}
-              className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
+              className={`flex-1 px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                 subTab === st.id
-                  ? `text-white bg-white/5 border-b-2 ${st.color.replace('text-', 'border-')}`
-                  : 'text-gray-500 hover:text-gray-300'
+                  ? 'text-cobalt-400 bg-paper-50 border-b-2 border-cobalt-400'
+                  : 'text-ink-500 hover:text-ink-900'
               }`}
             >
               {st.label}
@@ -177,75 +170,65 @@ const OutreachMessages = ({ analysisId }) => {
       )}
 
       <div className="p-6">
-        {/* LinkedIn content */}
         {activeTab === 'linkedin' && subTab && (
-          <div>
-            <div className="bg-black/30 rounded-xl p-5 whitespace-pre-wrap text-sm text-gray-300 leading-relaxed max-h-96 overflow-y-auto">
-              {getDisplayText()}
-            </div>
+          <div className="bg-paper-100 border border-paper-300 rounded-xl p-5 whitespace-pre-wrap text-base text-ink-700 leading-relaxed max-h-96 overflow-y-auto">
+            {getDisplayText()}
           </div>
         )}
 
-        {/* Email content */}
         {activeTab === 'email' && (
           <div className="space-y-4">
-            <div className="bg-black/30 rounded-xl p-5 whitespace-pre-wrap text-sm text-gray-300 leading-relaxed max-h-96 overflow-y-auto">
+            <div className="bg-paper-100 border border-paper-300 rounded-xl p-5 whitespace-pre-wrap text-base text-ink-700 leading-relaxed max-h-96 overflow-y-auto">
               {getDisplayText()}
             </div>
             {messages.emailExplanation && (
-              <div className="bg-primary-500/10 border border-primary-500/20 rounded-xl p-5">
-                <h4 className="text-xs font-semibold text-primary-400 uppercase tracking-wider mb-2">Why This Works</h4>
-                <p className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">{messages.emailExplanation}</p>
+              <div className="bg-cobalt-50 border border-cobalt-100 rounded-xl p-5">
+                <h4 className="text-sm font-semibold text-cobalt-400 mb-1.5">Why this works</h4>
+                <p className="text-sm text-ink-700 leading-relaxed whitespace-pre-wrap">
+                  {messages.emailExplanation}
+                </p>
               </div>
             )}
           </div>
         )}
 
-        {/* Cover Letter content */}
         {activeTab === 'coverLetter' && subTab && (
-          <div>
-            <div className="bg-black/30 rounded-xl p-5 whitespace-pre-wrap text-sm text-gray-300 leading-relaxed max-h-96 overflow-y-auto">
-              {getDisplayText()}
-            </div>
+          <div className="bg-paper-100 border border-paper-300 rounded-xl p-5 whitespace-pre-wrap text-base text-ink-700 leading-relaxed max-h-96 overflow-y-auto">
+            {getDisplayText()}
           </div>
         )}
 
-        {/* Placeholder when no sub-tab selected */}
         {((activeTab === 'linkedin' && !subTab) || (activeTab === 'coverLetter' && !subTab)) && (
-          <div className="text-center py-8 text-gray-500 text-sm">
+          <div className="text-center py-8 text-ink-500 text-sm">
             Select a version above to view
           </div>
         )}
 
-        {/* Copy button - always visible when there's content */}
         {getDisplayText() && (
-          <button
+          <Button
+            variant={copied ? 'accent' : 'secondary'}
             onClick={() => handleCopy(getTextForCopy())}
-            className={`mt-4 w-full py-3 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 ${
-              copied
-                ? 'bg-green-500/20 text-green-400 border border-green-500/30'
-                : 'bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20'
-            }`}
+            className="mt-4 w-full gap-2"
           >
             {copied ? (
               <>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                Copied to Clipboard
+                Copied to clipboard
               </>
             ) : (
               <>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                 </svg>
-                Copy to Clipboard
+                Copy to clipboard
               </>
             )}
-          </button>
+          </Button>
         )}
       </div>
-    </div>
+    </Card>
   );
 };
 

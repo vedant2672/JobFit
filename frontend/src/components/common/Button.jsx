@@ -1,12 +1,13 @@
 const Button = ({ children, variant = 'primary', className = '', disabled = false, ...props }) => {
-  const baseStyles = 'px-6 py-3 rounded-xl font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-900 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100';
-  
+  const baseStyles =
+    'inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-crisp focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-paper-100 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100';
+
   const variants = {
-    primary: 'bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 hover:shadow-lg hover:shadow-primary-500/25 focus:ring-primary-500',
-    secondary: 'glass text-white hover:bg-white/10 focus:ring-primary-500',
-    accent: 'bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-600 hover:to-accent-700 hover:shadow-lg hover:shadow-accent-500/25 focus:ring-accent-500',
-    outline: 'border border-primary-500/30 text-primary-400 hover:bg-primary-500/10 focus:ring-primary-500',
-    ghost: 'text-gray-400 hover:text-white hover:bg-white/5 focus:ring-primary-500',
+    primary: 'bg-ink-900 text-paper-100 hover:bg-[#E5E5EA] shadow-sm focus:ring-ink-400',
+    secondary: 'bg-paper-200 text-ink-900 border border-paper-300 hover:bg-[#2C2C2E] focus:ring-ink-400',
+    accent: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 focus:ring-emerald-400',
+    outline: 'border border-paper-300 text-ink-900 hover:bg-paper-200 focus:ring-ink-400',
+    ghost: 'text-ink-400 hover:text-ink-900 hover:bg-paper-200/80 focus:ring-ink-400',
   };
 
   return (

@@ -27,128 +27,127 @@ const Dashboard = () => {
   }, []);
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-emerald-400';
-    if (score >= 60) return 'text-amber-400';
+    if (score >= 80) return 'text-[#30D158]';
+    if (score >= 60) return 'text-[#FF9F0A]';
     if (score >= 40) return 'text-orange-400';
-    return 'text-red-400';
+    return 'text-[#FF453A]';
   };
 
-  const getScoreBg = (score) => {
-    if (score >= 80) return 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/20';
-    if (score >= 60) return 'from-amber-500/20 to-amber-500/5 border-amber-500/20';
-    if (score >= 40) return 'from-orange-500/20 to-orange-500/5 border-orange-500/20';
-    return 'from-red-500/20 to-red-500/5 border-red-500/20';
+  const getScoreBar = (score) => {
+    if (score >= 80) return 'bg-[#30D158]';
+    if (score >= 60) return 'bg-[#FF9F0A]';
+    if (score >= 40) return 'bg-orange-400';
+    return 'bg-[#FF453A]';
   };
+
+  const avgScore =
+    recentAnalyses.length > 0
+      ? `${Math.round(recentAnalyses.reduce((acc, a) => acc + a.jobFitScore, 0) / recentAnalyses.length)}%`
+      : 'N/A';
+
+  const bestScore =
+    recentAnalyses.length > 0
+      ? `${Math.max(...recentAnalyses.map((a) => a.jobFitScore))}%`
+      : 'N/A';
 
   return (
     <div className="space-y-8 animate-fade-in">
-      <div>
-        <h1 className="text-3xl font-bold text-white">
-          Welcome back, <span className="gradient-text">{user?.name}</span>
-        </h1>
-        <p className="text-gray-400 mt-2">
-          Here's your career intelligence overview
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-6">
-        {[
-          {
-            icon: (
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            ),
-            value: recentAnalyses.length,
-            label: 'Total Analyses',
-            color: 'from-primary-500 to-primary-600'
-          },
-          {
-            icon: (
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg>
-            ),
-            value: recentAnalyses.length > 0
-              ? `${Math.round(recentAnalyses.reduce((acc, a) => acc + a.jobFitScore, 0) / recentAnalyses.length)}%`
-              : 'N/A',
-            label: 'Average Score',
-            color: 'from-accent-500 to-accent-600'
-          },
-          {
-            icon: (
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            ),
-            value: recentAnalyses.length > 0
-              ? Math.max(...recentAnalyses.map(a => a.jobFitScore)) + '%'
-              : 'N/A',
-            label: 'Best Score',
-            color: 'from-emerald-500 to-emerald-600'
-          }
-        ].map((stat, i) => (
-          <div key={i} className="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300">
-            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center text-white mb-4`}>
-              {stat.icon}
-            </div>
-            <h3 className="text-3xl font-bold text-white">{stat.value}</h3>
-            <p className="text-gray-400 text-sm mt-1">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold text-white">Recent Analyses</h2>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-paper-300 pb-6">
+        <div>
+          <h1 className="font-display text-3xl font-bold text-ink-900 tracking-tight">
+            Welcome back, {user?.name}
+          </h1>
+          <p className="text-ink-500 mt-1 text-base">
+            Your recent role matches and readiness metrics
+          </p>
+        </div>
         <Link to="/analyze">
-          <Button>New Analysis</Button>
+          <Button>New analysis</Button>
         </Link>
       </div>
 
-      {loading ? (
-        <Loading className="py-12" />
-      ) : recentAnalyses.length === 0 ? (
-        <div className="glass rounded-2xl p-12 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h3 className="text-lg font-semibold text-white mb-2">No analyses yet</h3>
-          <p className="text-gray-400 mb-6">Start by uploading your resume and analyzing a job description</p>
-          <Link to="/analyze">
-            <Button>Create Your First Analysis</Button>
-          </Link>
+      <div className="grid sm:grid-cols-3 gap-5">
+        {[
+          { label: 'Recent analyses', value: recentAnalyses.length },
+          { label: 'Average score', value: avgScore },
+          { label: 'Best score', value: bestScore },
+        ].map((stat) => (
+          <Card key={stat.label}>
+            <p className="text-sm font-medium text-ink-500">{stat.label}</p>
+            <p className="font-display text-3xl font-extrabold text-ink-900 tabular-nums mt-2">
+              {stat.value}
+            </p>
+          </Card>
+        ))}
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold text-ink-900">Recent analyses</h2>
+          {recentAnalyses.length > 0 && (
+            <Link
+              to="/history"
+              className="text-sm font-medium text-cobalt-400 hover:text-cobalt-700 transition-colors"
+            >
+              View all
+            </Link>
+          )}
         </div>
-      ) : (
-        <div className="grid md:grid-cols-3 gap-6">
-          {recentAnalyses.map((analysis) => (
-            <Link key={analysis._id} to={`/analysis/${analysis._id}`}>
-              <Card hover className="h-full">
-                <div className="space-y-4">
+
+        {loading ? (
+          <Loading className="py-12" />
+        ) : recentAnalyses.length === 0 ? (
+          <Card className="p-12 text-center">
+            <h3 className="font-display text-lg font-semibold text-ink-900 mb-2">
+              No analyses yet
+            </h3>
+            <p className="text-ink-500 mb-6 max-w-md mx-auto">
+              Upload your resume and paste a job description to see how closely your profile matches.
+            </p>
+            <Link to="/analyze">
+              <Button>Create your first analysis</Button>
+            </Link>
+          </Card>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-5">
+            {recentAnalyses.map((analysis) => (
+              <Link key={analysis._id} to={`/analysis/${analysis._id}`}>
+                <Card hover className="h-full flex flex-col justify-between">
                   <div>
-                    <h3 className="font-semibold text-white text-lg truncate">
+                    <h3 className="font-display font-semibold text-ink-900 text-lg truncate">
                       {analysis.jobTitle}
                     </h3>
                     {analysis.companyName && (
-                      <p className="text-gray-400 text-sm mt-1">{analysis.companyName}</p>
+                      <p className="text-ink-500 text-sm mt-1 truncate">{analysis.companyName}</p>
                     )}
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-500">
-                      {new Date(analysis.createdAt).toLocaleDateString()}
-                    </span>
-                    <span className={`text-2xl font-bold ${getScoreColor(analysis.jobFitScore)}`}>
-                      {analysis.jobFitScore}%
-                    </span>
+
+                  <div className="mt-6 space-y-3">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-sm text-ink-500 tabular-nums">
+                        {new Date(analysis.createdAt).toLocaleDateString()}
+                      </span>
+                      <span
+                        className={`font-display text-2xl font-bold tabular-nums ${getScoreColor(
+                          analysis.jobFitScore
+                        )}`}
+                      >
+                        {analysis.jobFitScore}%
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-paper-200 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${getScoreBar(analysis.jobFitScore)}`}
+                        style={{ width: `${analysis.jobFitScore}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className={`h-1 rounded-full bg-gradient-to-r ${getScoreBg(analysis.jobFitScore)}`}></div>
-                </div>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      )}
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

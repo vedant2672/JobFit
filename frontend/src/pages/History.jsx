@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { analysisAPI } from '../services/api';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
+import Card from '../components/common/Card';
 import Loading from '../components/common/Loading';
 
 const History = () => {
@@ -25,10 +26,10 @@ const History = () => {
   }, []);
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
-    if (score >= 60) return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
-    if (score >= 40) return 'text-orange-400 bg-orange-500/10 border-orange-500/20';
-    return 'text-red-400 bg-red-500/10 border-red-500/20';
+    if (score >= 80) return 'text-emerald-300 bg-emerald-500/15 border-emerald-500/25';
+    if (score >= 60) return 'text-amber-300 bg-amber-500/15 border-amber-500/25';
+    if (score >= 40) return 'text-orange-300 bg-orange-500/15 border-orange-500/25';
+    return 'text-red-300 bg-red-500/15 border-red-500/25';
   };
 
   if (loading) {
@@ -37,71 +38,76 @@ const History = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-paper-300 pb-6">
         <div>
-          <h1 className="text-3xl font-bold text-white">Analysis History</h1>
-          <p className="text-gray-400 mt-2">View all your previous job fit analyses</p>
+          <h1 className="font-display text-3xl font-bold text-ink-900 tracking-tight">
+            Analysis history
+          </h1>
+          <p className="text-ink-500 mt-1 text-base">
+            Review all of your previous job fit evaluations
+          </p>
         </div>
         <Link to="/analyze">
-          <Button>New Analysis</Button>
+          <Button>New analysis</Button>
         </Link>
       </div>
 
       {analyses.length === 0 ? (
-        <div className="glass rounded-2xl p-12 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h3 className="text-lg font-semibold text-white mb-2">No analyses yet</h3>
-          <p className="text-gray-400 mb-6">Start by analyzing your first job match</p>
+        <Card className="p-12 text-center">
+          <h3 className="font-display text-lg font-semibold text-ink-900 mb-2">
+            No analyses yet
+          </h3>
+          <p className="text-ink-500 mb-6">Start by analyzing your first job match</p>
           <Link to="/analyze">
-            <Button>Create Your First Analysis</Button>
+            <Button>Create your first analysis</Button>
           </Link>
-        </div>
+        </Card>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {analyses.map((analysis) => (
-            <Link key={analysis._id} to={`/analysis/${analysis._id}`}>
-              <div className="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300 cursor-pointer group">
-                <div className="flex items-center justify-between">
+            <Link key={analysis._id} to={`/analysis/${analysis._id}`} className="block">
+              <Card hover className="p-5">
+                <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-lg font-semibold text-white group-hover:text-primary-300 transition-colors truncate">
+                    <h3 className="font-display text-lg font-semibold text-ink-900 truncate">
                       {analysis.jobTitle}
                     </h3>
                     {analysis.companyName && (
-                      <p className="text-gray-400 text-sm">{analysis.companyName}</p>
+                      <p className="text-ink-500 text-sm">{analysis.companyName}</p>
                     )}
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-ink-400 mt-1 tabular-nums">
                       {new Date(analysis.createdAt).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
-                        day: 'numeric'
+                        day: 'numeric',
                       })}
                     </p>
                   </div>
-                  
-                  <div className="flex items-center space-x-4 ml-4">
-                    <div className="hidden md:flex items-center space-x-2">
+
+                  <div className="flex items-center gap-4 shrink-0">
+                    <div className="hidden md:flex items-center gap-2">
                       {analysis.matchedSkills?.slice(0, 3).map((skill, index) => (
-                        <Badge key={index} variant="primary" className="text-xs">
+                        <Badge key={index} variant="primary">
                           {skill}
                         </Badge>
                       ))}
                       {analysis.matchedSkills?.length > 3 && (
-                        <span className="text-gray-500 text-xs">
+                        <span className="text-ink-500 text-sm tabular-nums">
                           +{analysis.matchedSkills.length - 3}
                         </span>
                       )}
                     </div>
-                    
-                    <div className={`px-4 py-2 rounded-xl font-bold text-lg border ${getScoreColor(analysis.jobFitScore)}`}>
+
+                    <div
+                      className={`px-3.5 py-1.5 rounded-lg font-display font-bold text-lg border tabular-nums ${getScoreColor(
+                        analysis.jobFitScore
+                      )}`}
+                    >
                       {analysis.jobFitScore}%
                     </div>
                   </div>
                 </div>
-              </div>
+              </Card>
             </Link>
           ))}
         </div>
