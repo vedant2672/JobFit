@@ -20,7 +20,7 @@ const Login = () => {
 
     try {
       await login(data.email, data.password);
-      navigate('/dashboard');
+      navigate('/dashboard', { state: { justLoggedIn: true } });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     } finally {

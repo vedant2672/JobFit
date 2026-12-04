@@ -266,6 +266,66 @@ Return JSON ONLY in this exact format. All values must be plain strings:
   }
 };
 
-module.exports = { extractResumeData, analyzeJobFit, generateOutreach };
+const generateInterviewQuestions = async (resumeData, jobDescription, jobTitle, companyName, analysis) => {
+  try {
+    const response = await groq.chat.completions.create({
+      model: DEFAULT_GROQ_MODEL,
+      messages: [
+        {
+          role: 'system',
+          content: 'You are a senior technical interviewer and hiring manager. Evaluate the candidate resume against the job description and generate realistic, high-signal interview questions. Return valid JSON only. No markdown, no backticks.'
+        },
+        {
+          role: 'user',
+          content: `Evaluate this candidate's resume against the target role and generate 6 focused interview questions they should prepare for.
+
+Target Role: ${jobTitle || 'Target Role'}${companyName ? ` at ${companyName}` : ''}
+
+Candidate Resume:
+- Skills: ${resumeData.extractedSkills?.join(', ') || 'None listed'}
+- Projects: ${resumeData.projects?.join('; ') || 'None listed'}
+- Experience: ${resumeData.experience?.join('; ') || 'None listed'}
+- Education: ${resumeData.education?.join('; ') || 'None listed'}
+
+Job Fit Summary:
+- Match Score: ${analysis.jobFitScore}%
+- Matched Skills: ${analysis.matchedSkills?.join(', ') || 'None'}
+- Missing Skills: ${analysis.missingSkills?.join(', ') || 'None'}
+
+Job Description:
+${jobDescription}
+
+Return JSON ONLY in this exact format:
+{
+  "evaluationSummary": "2 concise sentences evaluating the candidate's interview readiness and what interviewers will probe most.",
+  "questions": [
+    {
+      "question": "Specific interview question tailored to their resume and this role",
+      "category": "Technical | Project Deep-Dive | Gap & Behavioral",
+      "whyAsked": "1 short sentence explaining why an interviewer would ask this based on the resume/JD",
+      "prepTip": "1-2 concise sentences on how to structure a strong answer"
+    }
+  ]
+}`
+        }
+      ],
+      temperature: 0.5
+    });
+
+    const content = response.choices[0].message.content;
+    const jsonMatch = content.match(/\{[\s\S]*\}/);
+
+    if (jsonMatch) {
+      return JSON.parse(jsonMatch[0]);
+    }
+
+    throw new Error('Failed to parse AI response');
+  } catch (error) {
+    console.error('Groq interview questions error:', error.message);
+    throw error;
+  }
+};
+
+module.exports = { extractResumeData, analyzeJobFit, generateOutreach, generateInterviewQuestions };
 
 

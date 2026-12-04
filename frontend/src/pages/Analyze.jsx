@@ -37,7 +37,7 @@ const Analyze = () => {
         companyName: data.companyName || '',
       });
 
-      navigate(`/analysis/${response.data._id}`);
+      navigate(`/analysis/${response.data._id}`, { state: { justAnalyzed: true } });
     } catch (err) {
       setError(err.response?.data?.message || 'Error creating analysis');
     } finally {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { analysisAPI } from '../services/api';
 import AnalysisResults from '../components/analysis/AnalysisResults';
 import Loading from '../components/common/Loading';
@@ -7,6 +7,7 @@ import Button from '../components/common/Button';
 
 const AnalysisDetail = () => {
   const { id } = useParams();
+  const location = useLocation();
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -55,7 +56,10 @@ const AnalysisDetail = () => {
         </Link>
       </div>
 
-      <AnalysisResults analysis={analysis} />
+      <AnalysisResults
+        analysis={analysis}
+        justAnalyzed={Boolean(location.state?.justAnalyzed)}
+      />
 
       <div className="mt-10 text-center">
         <Link to="/analyze">

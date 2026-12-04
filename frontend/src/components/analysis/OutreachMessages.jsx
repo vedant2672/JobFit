@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { analysisAPI } from '../../services/api';
 import Button from '../common/Button';
 import Card from '../common/Card';
@@ -10,7 +10,7 @@ const mainTabs = [
   { id: 'coverLetter', label: 'Cover letter' },
 ];
 
-const OutreachMessages = ({ analysisId }) => {
+const OutreachMessages = ({ analysisId, autoGenerate = false }) => {
   const [activeTab, setActiveTab] = useState('linkedin');
   const [subTab, setSubTab] = useState('professional');
   const [messages, setMessages] = useState(null);
@@ -31,6 +31,13 @@ const OutreachMessages = ({ analysisId }) => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (autoGenerate && !messages && !loading) {
+      generateMessages();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoGenerate, analysisId]);
 
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text);

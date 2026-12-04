@@ -20,7 +20,7 @@ const Register = () => {
 
     try {
       await registerUser(data.name, data.email, data.password);
-      navigate('/dashboard');
+      navigate('/dashboard', { state: { justLoggedIn: true } });
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     } finally {

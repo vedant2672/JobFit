@@ -1,15 +1,26 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { analysisAPI } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import Loading from '../components/common/Loading';
+import WelcomeModal from '../components/onboarding/WelcomeModal';
 
 const Dashboard = () => {
   const { user } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [recentAnalyses, setRecentAnalyses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  useEffect(() => {
+    if (location.state?.justLoggedIn) {
+      setShowWelcome(true);
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, location.pathname, navigate]);
 
   useEffect(() => {
     const fetchRecentAnalyses = async () => {
@@ -52,6 +63,12 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
+      <WelcomeModal
+        user={user}
+        isOpen={showWelcome}
+        onClose={() => setShowWelcome(false)}
+      />
+
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-paper-300 pb-6">
         <div>
           <h1 className="font-display text-3xl font-bold text-ink-900 tracking-tight">
@@ -61,9 +78,14 @@ const Dashboard = () => {
             Your recent role matches and readiness metrics
           </p>
         </div>
-        <Link to="/analyze">
-          <Button>New analysis</Button>
-        </Link>
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" onClick={() => setShowWelcome(true)}>
+            Guided setup
+          </Button>
+          <Link to="/analyze">
+            <Button>New analysis</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="grid sm:grid-cols-3 gap-5">
@@ -104,9 +126,7 @@ const Dashboard = () => {
             <p className="text-ink-500 mb-6 max-w-md mx-auto">
               Upload your resume and paste a job description to see how closely your profile matches.
             </p>
-            <Link to="/analyze">
-              <Button>Create your first analysis</Button>
-            </Link>
+            <Button onClick={() => setShowWelcome(true)}>Start guided analysis</Button>
           </Card>
         ) : (
           <div className="grid md:grid-cols-3 gap-5">

@@ -50,7 +50,8 @@ export const analysisAPI = {
   create: (data) => api.post('/analysis', data),
   getHistory: () => api.get('/analysis/history'),
   getById: (id) => api.get(`/analysis/${id}`),
-  generateOutreach: (id) => api.post(`/analysis/${id}/outreach`)
+  generateOutreach: (id) => api.post(`/analysis/${id}/outreach`),
+  generateInterviewQuestions: (id) => api.post(`/analysis/${id}/interview-questions`)
 };
 
 export const profileAPI = {
